@@ -1,0 +1,68 @@
+body {
+    background-color: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+header {
+    background-color: #d00000;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.search {
+    text-align: center;
+    padding: 20px;
+}
+
+input {
+    padding: 12px;
+    width: 65%;
+    max-width: 300px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 12px;
+    background-color: #e00000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+h2 {
+    color: yellow;
+    text-align: center;
+}
+
+.movie {
+    background-color: #292929;
+    margin: 20px auto;
+    padding: 15px;
+    width: 85%;
+    max-width: 500px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.movie img {
+    width: 200px;
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.movie h3 {
+    color: orange;
+}
+
+footer {
+    background-color: #222;
+    text-align: center;
+    padding: 15px;
+}
