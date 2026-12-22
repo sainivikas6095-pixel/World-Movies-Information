@@ -4,7 +4,7 @@ async function searchMovie() {
 
     let result = document.getElementById("result");
 
-    let container = document.getElementById("api-movies");
+    let container = document.getElementById("movies-container");
 
     if (name === "") {
         result.innerText = "Movie का नाम लिखें!";
