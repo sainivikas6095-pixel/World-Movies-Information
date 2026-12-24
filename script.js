@@ -1,4 +1,4 @@
-async function searchMovie() {
+ function searchMovie() {
     const name = document.getElementById("search").value.trim();
     const result = document.getElementById("result");
     const container = document.getElementById("movies-container");
@@ -99,4 +99,4 @@ async function searchMovie() {
         result.innerText = "API में समस्या है! दोबारा कोशिश करें।";
         console.error(error);
     }
-}
+ }
