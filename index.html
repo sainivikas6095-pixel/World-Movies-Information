@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -14,7 +14,7 @@
 
 <header>
     <h1>World Movies Information</h1>
-    <p>लोकप्रिय फिल्मों की जानकारी हिंदी में</p>
+    <p>Discover Information About Movies Worldwide</p>
 </header>
 
 <!-- Movie Search -->
@@ -22,8 +22,12 @@
 
     <h2>Search Movies</h2>
 
-    <input type="text" id="search"
-    placeholder="फिल्म का नाम लिखें">
+    <input
+        type="text"
+        id="search"
+        placeholder="Enter Movie Name"
+        onkeydown="if(event.key === 'Enter') searchMovie()"
+    >
 
     <button onclick="searchMovie()">Search</button>
 
@@ -51,7 +55,6 @@
 
 </section>
 
-<!-- Footer -->
 <footer>
     <p>© 2026 World Movies Information</p>
 </footer>
