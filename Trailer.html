@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Watch Movie Trailer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .trailer-page {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .video-container {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: black;
+            margin: 20px auto;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .trailer-page button {
+            padding: 12px 22px;
+            margin: 10px;
+            background: #d00000;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Movie Trailer</h1>
+</header>
+
+<div class="trailer-page">
+
+    <h2 id="movie-title">Loading...</h2>
+
+    <div class="video-container" id="video-container">
+
+        <p>Loading trailer...</p>
+
+    </div>
+
+    <button onclick="goBack()">Back to Movie Information</button>
+
+</div>
+
+<script>
+
+const API_URL = "https://world-movies-api.sainivikas6095.workers.dev";
+
+const params = new URLSearchParams(window.location.search);
+
+const title = params.get("title");
+
+const year = params.get("year");
+
+const imdbID = params.get("imdbID");
+
+const videoContainer = document.getElementById("video-container");
+
+document.getElementById("movie-title").innerText =
+    title || "Movie Trailer";
+
+
+async function loadTrailer() {
+
+    if (!title) {
+
+        videoContainer.innerText = "Movie title not found.";
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/trailer?query=" +
+            encodeURIComponent(title + " " + (year || ""))
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.videoId) {
+
+            throw new Error("Trailer not found.");
+        }
+
+        const video = document.createElement("iframe");
+
+        video.src = data.embedUrl;
+
+        video.title = title + " Trailer";
+
+        video.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+        video.allowFullscreen = true;
+
+        videoContainer.innerHTML = "";
+
+        videoContainer.appendChild(video);
+
+    } catch (error) {
+
+        videoContainer.innerText = "Trailer not available.";
+
+        console.error(error);
+    }
+}
+
+
+function goBack() {
+
+    if (imdbID) {
+
+        window.location.href =
+            "movie.html?imdbID=" + encodeURIComponent(imdbID);
+
+    } else {
+
+        window.location.href = "index.html";
+    }
+}
+
+loadTrailer();
+
+</script>
+
+</body>
+</html>
