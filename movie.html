@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Information</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .information-page {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #292929;
+            border-radius: 12px;
+        }
+
+        .information-page img {
+            width: 220px;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .information-page p {
+            line-height: 1.7;
+        }
+
+        .information-page button {
+            padding: 12px 20px;
+            margin: 10px 5px;
+            background: #d00000;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Movie Information</h1>
+</header>
+
+<div class="information-page" id="movie-details">
+
+    <p>Loading movie information...</p>
+
+</div>
+
+<script>
+
+const API_URL = "https://world-movies-api.sainivikas6095.workers.dev";
+
+const params = new URLSearchParams(window.location.search);
+
+const imdbID = params.get("imdbID");
+
+const container = document.getElementById("movie-details");
+
+
+async function loadMovieDetails() {
+
+    if (!imdbID) {
+
+        container.innerText = "Movie ID not found.";
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/details?imdbID=" + encodeURIComponent(imdbID)
+        );
+
+        const movie = await response.json();
+
+        if (!response.ok || movie.Response === "False") {
+
+            throw new Error("Movie information not found.");
+        }
+
+        container.innerHTML = "";
+
+        const poster = document.createElement("img");
+
+        if (movie.Poster && movie.Poster !== "N/A") {
+
+            poster.src = movie.Poster;
+            poster.alt = movie.Title;
+
+            container.appendChild(poster);
+        }
+
+        const title = document.createElement("h2");
+
+        title.innerText = movie.Title;
+
+        container.appendChild(title);
+
+
+        function addInfo(label, value) {
+
+            if (value && value !== "N/A") {
+
+                const p = document.createElement("p");
+
+                p.innerText = label + ": " + value;
+
+                container.appendChild(p);
+            }
+        }
+
+        addInfo("Release Date", movie.Released);
+        addInfo("Year", movie.Year);
+        addInfo("IMDb Rating", movie.imdbRating);
+        addInfo("Actors", movie.Actors);
+        addInfo("Director", movie.Director);
+        addInfo("Writer", movie.Writer);
+        addInfo("Genre", movie.Genre);
+        addInfo("Runtime", movie.Runtime);
+        addInfo("Language", movie.Language);
+        addInfo("Country", movie.Country);
+        addInfo("Full Plot", movie.Plot);
+
+
+        const trailerButton = document.createElement("button");
+
+        trailerButton.innerText = "▶ Watch Trailer";
+
+        trailerButton.onclick = function() {
+
+            const trailerParams = new URLSearchParams({
+                title: movie.Title,
+                year: movie.Year,
+                imdbID: movie.imdbID
+            });
+
+            window.location.href =
+                "trailer.html?" + trailerParams.toString();
+        };
+
+        container.appendChild(trailerButton);
+
+
+        const backButton = document.createElement("button");
+
+        backButton.innerText = "Back to Movies";
+
+        backButton.onclick = function() {
+
+            window.location.href = "index.html";
+        };
+
+        container.appendChild(backButton);
+
+    } catch (error) {
+
+        container.innerText = "Unable to load movie information.";
+
+        console.error(error);
+    }
+}
+
+loadMovieDetails();
+
+</script>
+
+</body>
+</html>
