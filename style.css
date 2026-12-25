@@ -79,3 +79,90 @@ margin-top: 30px;
         grid-template-columns: repeat(2, 1fr);
     }
 }
+/* Movie Gallery Grid */
+
+#movies-container,
+#popular-movies-container,
+#latest-movies-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 10px;
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    align-items: start;
+}
+
+/* Movie Poster Card */
+
+.movie {
+    background-color: #292929;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Poster Image */
+
+.movie img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Movie Name */
+
+.movie h3 {
+    color: white;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+/* Release Year */
+
+.movie p {
+    font-size: 12px;
+}
+
+/* Movie Details */
+
+.movie-details {
+    grid-column: 1 / -1;
+    text-align: left;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Trailer */
+
+.movie-details iframe {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* Mobile Grid */
+
+@media (max-width: 600px) {
+
+    #movies-container,
+    #popular-movies-container,
+    #latest-movies-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .movie img {
+        height: 135px;
+    }
+
+    .movie h3 {
+        font-size: 12px;
+    }
+}
