@@ -22,24 +22,7 @@ const latestMovies = [
 ];
 
 
-// Movie Information Function
-async function getMovieDetails(imdbID) {
-
-    const response = await fetch(
-        API_URL + "/details?imdbID=" + encodeURIComponent(imdbID)
-    );
-
-    const data = await response.json();
-
-    if (!response.ok || data.Response === "False") {
-        throw new Error("Movie Details नहीं मिली");
-    }
-
-    return data;
-}
-
-
-// Movie Card Function
+// Create Movie Card
 async function createMovieCard(movie, container) {
 
     const card = document.createElement("div");
@@ -47,6 +30,7 @@ async function createMovieCard(movie, container) {
 
     const title = document.createElement("h2");
     title.innerText = movie.Title;
+
     card.appendChild(title);
 
     if (movie.Poster && movie.Poster !== "N/A") {
@@ -60,138 +44,41 @@ async function createMovieCard(movie, container) {
     }
 
     const year = document.createElement("p");
-    year.innerText = "रिलीज वर्ष: " + movie.Year;
+
+    year.innerText = "Release Year: " + movie.Year;
 
     card.appendChild(year);
 
 
-    // Full Details Button
+    // Movie Information Button
     const detailsButton = document.createElement("button");
 
-    detailsButton.innerText = "पूरी जानकारी देखें";
+    detailsButton.innerText = "View Full Information";
 
-    const detailsBox = document.createElement("div");
+    detailsButton.onclick = function() {
 
-    detailsBox.className = "movie-details";
-    detailsBox.hidden = true;
-
-
-    detailsButton.onclick = async function() {
-
-        if (detailsBox.innerHTML !== "") {
-
-            detailsBox.hidden = !detailsBox.hidden;
-
-            detailsButton.innerText = detailsBox.hidden
-                ? "पूरी जानकारी देखें"
-                : "जानकारी छिपाएँ";
-
-            return;
-        }
-
-        detailsButton.disabled = true;
-        detailsButton.innerText = "लोड हो रहा है...";
-
-        try {
-
-            const details = await getMovieDetails(movie.imdbID);
-
-            function addInfo(label, value) {
-
-                if (value && value !== "N/A") {
-
-                    const p = document.createElement("p");
-
-                    p.innerText = label + ": " + value;
-
-                    detailsBox.appendChild(p);
-                }
-            }
-
-            addInfo("फिल्म का नाम", details.Title);
-            addInfo("रिलीज तारीख", details.Released);
-            addInfo("IMDb Rating", details.imdbRating);
-            addInfo("अभिनेता", details.Actors);
-            addInfo("निर्देशक", details.Director);
-            addInfo("लेखक", details.Writer);
-            addInfo("Genre", details.Genre);
-            addInfo("Runtime", details.Runtime);
-            addInfo("Language", details.Language);
-            addInfo("Country", details.Country);
-            addInfo("फिल्म की कहानी", details.Plot);
-
-            card.appendChild(detailsBox);
-
-            detailsBox.hidden = false;
-
-            detailsButton.innerText = "जानकारी छिपाएँ";
-
-        } catch (error) {
-
-            detailsButton.innerText = "दोबारा कोशिश करें";
-
-            console.error(error);
-
-        } finally {
-
-            detailsButton.disabled = false;
-        }
+        window.location.href =
+            "movie.html?imdbID=" +
+            encodeURIComponent(movie.imdbID);
     };
 
     card.appendChild(detailsButton);
 
 
-    // YouTube Trailer Button
+    // Trailer Button
     const trailerButton = document.createElement("button");
 
     trailerButton.innerText = "▶ Watch Trailer";
 
-    trailerButton.onclick = async function() {
+    trailerButton.onclick = function() {
 
-        trailerButton.disabled = true;
-        trailerButton.innerText = "Trailer खोज रहे हैं...";
+        const params = new URLSearchParams({
+            title: movie.Title,
+            year: movie.Year,
+            imdbID: movie.imdbID
+        });
 
-        try {
-
-            const trailerResponse = await fetch(
-                API_URL + "/trailer?query=" +
-                encodeURIComponent(movie.Title + " " + movie.Year)
-            );
-
-            const trailerData = await trailerResponse.json();
-
-            if (!trailerResponse.ok || !trailerData.videoId) {
-
-                throw new Error("Trailer नहीं मिला");
-            }
-
-            const video = document.createElement("iframe");
-
-            video.src = trailerData.embedUrl;
-            video.width = "100%";
-            video.height = "250";
-
-            video.allowFullscreen = true;
-
-            video.allow =
-                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-
-            video.title = trailerData.title || "Movie Trailer";
-
-            card.appendChild(video);
-
-            trailerButton.innerText = "Trailer चल रहा है";
-
-        } catch (error) {
-
-            trailerButton.innerText = "Trailer नहीं मिला";
-
-            console.error(error);
-
-        } finally {
-
-            trailerButton.disabled = false;
-        }
+        window.location.href = "trailer.html?" + params.toString();
     };
 
     card.appendChild(trailerButton);
@@ -211,12 +98,12 @@ async function searchMovie() {
 
     if (!name) {
 
-        result.innerText = "फिल्म का नाम लिखें!";
+        result.innerText = "Please enter a movie name.";
 
         return;
     }
 
-    result.innerText = "फिल्म खोजी जा रही है...";
+    result.innerText = "Searching movies...";
 
     container.innerHTML = "";
 
@@ -230,12 +117,12 @@ async function searchMovie() {
 
         if (!response.ok || data.Response === "False" || !data.Search) {
 
-            result.innerText = "फिल्म नहीं मिली!";
+            result.innerText = "No movies found.";
 
             return;
         }
 
-        result.innerText = "फिल्म मिल गई!";
+        result.innerText = "Search Results";
 
         for (const movie of data.Search) {
 
@@ -244,23 +131,21 @@ async function searchMovie() {
 
     } catch (error) {
 
-        result.innerText = "API में समस्या है!";
+        result.innerText = "API Error. Please try again.";
 
         console.error(error);
     }
 }
 
 
-// Load Movie Sections
+// Load Popular and Latest Movies
 async function loadMovieSection(movieNames, containerId) {
 
     const container = document.getElementById(containerId);
 
     if (!container) return;
 
-    container.innerHTML = "<p>Movies लोड हो रही हैं...</p>";
-
-    container.innerHTML = "";
+    container.innerHTML = "<p>Loading movies...</p>";
 
     for (const movieName of movieNames) {
 
@@ -273,11 +158,7 @@ async function loadMovieSection(movieNames, containerId) {
 
             const data = await response.json();
 
-            if (
-                !response.ok ||
-                data.Response === "False" ||
-                !data.Search
-            ) {
+            if (!response.ok || data.Response === "False" || !data.Search) {
                 continue;
             }
 
@@ -298,12 +179,12 @@ async function loadMovieSection(movieNames, containerId) {
 
     if (container.children.length === 0) {
 
-        container.innerHTML = "<p>Movies अभी उपलब्ध नहीं हैं।</p>";
+        container.innerHTML = "<p>Movies are not available.</p>";
     }
 }
 
 
-// Load Popular and Latest Movies
+// Load Sections
 document.addEventListener("DOMContentLoaded", function() {
 
     loadMovieSection(
