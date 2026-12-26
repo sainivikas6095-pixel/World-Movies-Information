@@ -16,98 +16,211 @@ const latestMovies = [
     "King",
     "Dhurandhar",
     "Marco",
-    "Pushpa 2",
-    "Kantara Chapter 1",
+    "Pushpa: The Rule - Part 2",
+    "Kantara: A Legend - Chapter 1",
     "Sikandar",
-    "War 2"
+    "Master"
 ];
+
+
+// Find Movie
+async function getMovie(name) {
+    const response = await fetch(
+        API_URL + "/search?query=" + encodeURIComponent(name)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || data.Response === "False" || !data.Search) {
+        return null;
+    }
+
+    const movie = data.Search.find(function(item) {
+        return item.Title.toLowerCase() === name.toLowerCase();
+    });
+
+    return movie || null;
+}
+
+
 // Create Movie Card
-async function createMovieCard(movie, container) {
+async function createMovieCard(name, container) {
+
+    const movie = await getMovie(name);
+
+    if (!movie) {
+        console.log("Movie not found:", name);
+        return;
+    }
 
     const card = document.createElement("div");
     card.className = "movie";
 
-    const title = document.createElement("h2");
+    const title = document.createElement("h3");
     title.innerText = movie.Title;
-
     card.appendChild(title);
 
     if (movie.Poster && movie.Poster !== "N/A") {
-
         const poster = document.createElement("img");
-
         poster.src = movie.Poster;
         poster.alt = movie.Title;
+
+        poster.onclick = function() {
+            detailsButton.click();
+        };
 
         card.appendChild(poster);
     }
 
     const year = document.createElement("p");
-
     year.innerText = "Release Year: " + movie.Year;
-
     card.appendChild(year);
 
-
-    // Movie Information Button
+    // Full Information
     const detailsButton = document.createElement("button");
-
     detailsButton.innerText = "View Full Information";
 
-    detailsButton.onclick = function() {
+    const detailsBox = document.createElement("div");
+    detailsBox.className = "movie-details";
+    detailsBox.hidden = true;
 
-        window.location.href =
-            "movie.html?imdbID=" +
-            encodeURIComponent(movie.imdbID);
+    detailsButton.onclick = async function() {
+
+        if (detailsBox.innerHTML !== "") {
+            detailsBox.hidden = !detailsBox.hidden;
+            return;
+        }
+
+        detailsButton.disabled = true;
+        detailsButton.innerText = "Loading Information...";
+
+        try {
+            const response = await fetch(
+                API_URL + "/details?imdbID=" +
+                encodeURIComponent(movie.imdbID)
+            );
+
+            const details = await response.json();
+
+            if (!response.ok || details.Response === "False") {
+                throw new Error("Information not found");
+            }
+
+            function addInfo(label, value) {
+                if (value && value !== "N/A") {
+                    const p = document.createElement("p");
+                    p.innerText = label + ": " + value;
+                    detailsBox.appendChild(p);
+                }
+            }
+
+            addInfo("Movie Title", details.Title);
+            addInfo("Release Date", details.Released);
+            addInfo("IMDb Rating", details.imdbRating);
+            addInfo("Actors", details.Actors);
+            addInfo("Director", details.Director);
+            addInfo("Writer", details.Writer);
+            addInfo("Genre", details.Genre);
+            addInfo("Runtime", details.Runtime);
+            addInfo("Language", details.Language);
+            addInfo("Country", details.Country);
+            addInfo("Story", details.Plot);
+
+            card.appendChild(detailsBox);
+            detailsBox.hidden = false;
+
+            detailsButton.innerText = "Hide Information";
+
+        } catch (error) {
+            detailsButton.innerText = "Try Again";
+            console.error(error);
+        }
+
+        detailsButton.disabled = false;
     };
 
     card.appendChild(detailsButton);
 
-
-    // Trailer Button
+    // Watch Trailer
     const trailerButton = document.createElement("button");
-
     trailerButton.innerText = "▶ Watch Trailer";
 
-    trailerButton.onclick = function() {
+    trailerButton.onclick = async function() {
 
-        const params = new URLSearchParams({
-            title: movie.Title,
-            year: movie.Year,
-            imdbID: movie.imdbID
-        });
+        trailerButton.disabled = true;
+        trailerButton.innerText = "Searching Trailer...";
 
-        window.location.href = "trailer.html?" + params.toString();
+        try {
+            const response = await fetch(
+                API_URL + "/trailer?query=" +
+                encodeURIComponent(movie.Title + " " + movie.Year)
+            );
+
+            const trailerData = await response.json();
+
+            if (!response.ok || !trailerData.videoId) {
+                throw new Error("Trailer not found");
+            }
+
+            const video = document.createElement("iframe");
+
+            video.src = trailerData.embedUrl;
+            video.width = "100%";
+            video.height = "220";
+            video.allowFullscreen = true;
+            video.allow =
+                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+
+            video.title = movie.Title + " Trailer";
+
+            card.appendChild(video);
+
+            trailerButton.innerText = "Trailer Playing";
+
+        } catch (error) {
+            trailerButton.innerText = "Trailer Not Found";
+            console.error(error);
+        }
+
+        trailerButton.disabled = false;
     };
 
     card.appendChild(trailerButton);
-
     container.appendChild(card);
 }
 
 
-// Search Movies
-async function searchMovie() {
+// Load Movie Gallery
+async function loadMovies(list, containerId) {
 
-    const name = document.getElementById("search").value.trim();
+    const container = document.getElementById(containerId);
 
-    const result = document.getElementById("result");
-
-    const container = document.getElementById("movies-container");
-
-    if (!name) {
-
-        result.innerText = "Please enter a movie name.";
-
-        return;
-    }
-
-    result.innerText = "Searching movies...";
+    if (!container) return;
 
     container.innerHTML = "";
 
-    try {
+    for (const name of list) {
+        await createMovieCard(name, container);
+    }
+}
 
+
+// Movie Search
+async function searchMovie() {
+
+    const name = document.getElementById("search").value.trim();
+    const result = document.getElementById("result");
+    const container = document.getElementById("movies-container");
+
+    if (!name) {
+        result.innerText = "Please Enter Movie Name!";
+        return;
+    }
+
+    result.innerText = "Searching Movies...";
+    container.innerHTML = "";
+
+    try {
         const response = await fetch(
             API_URL + "/search?query=" + encodeURIComponent(name)
         );
@@ -115,85 +228,144 @@ async function searchMovie() {
         const data = await response.json();
 
         if (!response.ok || data.Response === "False" || !data.Search) {
-
-            result.innerText = "No movies found.";
-
+            result.innerText = "Movie Not Found!";
             return;
         }
 
-        result.innerText = "Search Results";
+        result.innerText = "Search Results:";
 
-        for (const movie of data.Search) {
+        data.Search.forEach(function(movie) {
 
-            await createMovieCard(movie, container);
-        }
+            const card = document.createElement("div");
+            card.className = "movie";
+
+            const title = document.createElement("h3");
+            title.innerText = movie.Title;
+            card.appendChild(title);
+
+            if (movie.Poster && movie.Poster !== "N/A") {
+                const poster = document.createElement("img");
+                poster.src = movie.Poster;
+                poster.alt = movie.Title;
+                poster.onclick = function() {
+                    detailsButton.click();
+                };
+                card.appendChild(poster);
+            }
+
+            const year = document.createElement("p");
+            year.innerText = "Release Year: " + movie.Year;
+            card.appendChild(year);
+
+            const detailsButton = document.createElement("button");
+            detailsButton.innerText = "View Full Information";
+
+            const detailsBox = document.createElement("div");
+            detailsBox.className = "movie-details";
+            detailsBox.hidden = true;
+
+            detailsButton.onclick = async function() {
+
+                if (detailsBox.innerHTML !== "") {
+                    detailsBox.hidden = !detailsBox.hidden;
+                    return;
+                }
+
+                try {
+                    const response = await fetch(
+                        API_URL + "/details?imdbID=" +
+                        encodeURIComponent(movie.imdbID)
+                    );
+
+                    const details = await response.json();
+
+                    if (!response.ok || details.Response === "False") {
+                        throw new Error("Details not found");
+                    }
+
+                    const fields = [
+                        ["Movie Title", details.Title],
+                        ["Release Date", details.Released],
+                        ["IMDb Rating", details.imdbRating],
+                        ["Actors", details.Actors],
+                        ["Director", details.Director],
+                        ["Writer", details.Writer],
+                        ["Genre", details.Genre],
+                        ["Runtime", details.Runtime],
+                        ["Language", details.Language],
+                        ["Country", details.Country],
+                        ["Story", details.Plot]
+                    ];
+
+                    fields.forEach(function(item) {
+                        if (item[1] && item[1] !== "N/A") {
+                            const p = document.createElement("p");
+                            p.innerText = item[0] + ": " + item[1];
+                            detailsBox.appendChild(p);
+                        }
+                    });
+
+                    card.appendChild(detailsBox);
+                    detailsBox.hidden = false;
+                    detailsButton.innerText = "Hide Information";
+
+                } catch (error) {
+                    detailsButton.innerText = "Try Again";
+                    console.error(error);
+                }
+            };
+
+            card.appendChild(detailsButton);
+
+            const trailerButton = document.createElement("button");
+            trailerButton.innerText = "▶ Watch Trailer";
+
+            trailerButton.onclick = async function() {
+
+                try {
+                    const response = await fetch(
+                        API_URL + "/trailer?query=" +
+                        encodeURIComponent(movie.Title + " " + movie.Year)
+                    );
+
+                    const trailerData = await response.json();
+
+                    if (!response.ok || !trailerData.videoId) {
+                        throw new Error("Trailer not found");
+                    }
+
+                    const video = document.createElement("iframe");
+                    video.src = trailerData.embedUrl;
+                    video.width = "100%";
+                    video.height = "220";
+                    video.allowFullscreen = true;
+                    video.title = movie.Title + " Trailer";
+
+                    card.appendChild(video);
+                    trailerButton.innerText = "Trailer Playing";
+
+                } catch (error) {
+                    trailerButton.innerText = "Trailer Not Found";
+                    console.error(error);
+                }
+            };
+
+            card.appendChild(trailerButton);
+            container.appendChild(card);
+        });
 
     } catch (error) {
-
-        result.innerText = "API Error. Please try again.";
-
+        result.innerText = "API Error! Please Try Again.";
         console.error(error);
     }
 }
 
 
 // Load Popular and Latest Movies
-async function loadMovieSection(movieNames, containerId) {
-
-    const container = document.getElementById(containerId);
-
-    if (!container) return;
-
-    container.innerHTML = "<p>Loading movies...</p>";
-
-    for (const movieName of movieNames) {
-
-        try {
-
-            const response = await fetch(
-                API_URL + "/search?query=" +
-                encodeURIComponent(movieName)
-            );
-
-            const data = await response.json();
-
-            if (!response.ok || data.Response === "False" || !data.Search) {
-                continue;
-            }
-
-            const movie = data.Search.find(
-                item => item.Type === "movie"
-            );
-
-            if (movie) {
-
-                await createMovieCard(movie, container);
-            }
-
-        } catch (error) {
-
-            console.error(movieName, error);
-        }
-    }
-
-    if (container.children.length === 0) {
-
-        container.innerHTML = "<p>Movies are not available.</p>";
-    }
-}
-
-
-// Load Sections
 document.addEventListener("DOMContentLoaded", function() {
 
-    loadMovieSection(
-        popularMovies,
-        "popular-movies-container"
-    );
+    loadMovies(popularMovies, "popular-movies-container");
 
-    loadMovieSection(
-        latestMovies,
-        "latest-movies-container"
-    );
+    loadMovies(latestMovies, "latest-movies-container");
 
 });
