@@ -13,6 +13,7 @@ const popularMovies = [
 
 // Latest Movies
 const latestMovies = [
+    "King",
     "Dhurandhar",
     "Marco",
     "Pushpa 2",
@@ -20,8 +21,6 @@ const latestMovies = [
     "Sikandar",
     "War 2"
 ];
-
-
 // Create Movie Card
 async function createMovieCard(movie, container) {
 
