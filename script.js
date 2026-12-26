@@ -1,17 +1,14 @@
 const API_URL = "https://world-movies-api.sainivikas6095.workers.dev";
 const popularMovies = [
     "Animal",
-    "Ramayan",
     "KGF",
     "KGF Chapter 2",
     "Jailer",
     "Marco",
     "Dhurandhar",
-    "Kaththi",
     "Vikram"
 ];
 const latestMovies = [
-    "King",
     "Dhurandhar",
     "Marco",
     "Pushpa: The Rule - Part 2",
@@ -19,8 +16,6 @@ const latestMovies = [
     "Sikandar",
     "Ramayana: Rise of a Legend"
 ];
-
-
 // Find Movie
 async function getMovie(name) {
     const response = await fetch(
