@@ -1,6 +1,4 @@
 const API_URL = "https://world-movies-api.sainivikas6095.workers.dev";
-
-// Popular Movies
 const popularMovies = [
     "Animal",
     "Ramayan",
@@ -8,10 +6,10 @@ const popularMovies = [
     "KGF Chapter 2",
     "Jailer",
     "Marco",
-    "Dhurandhar"
+    "Dhurandhar",
+    "Kaththi",
+    "Vikram"
 ];
-
-// Latest Movies
 const latestMovies = [
     "King",
     "Dhurandhar",
@@ -19,7 +17,7 @@ const latestMovies = [
     "Pushpa: The Rule - Part 2",
     "Kantara: A Legend - Chapter 1",
     "Sikandar",
-    "Master"
+    "Ramayana: Rise of a Legend"
 ];
 
 
