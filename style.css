@@ -260,3 +260,26 @@ margin-top: 30px;
         height: 230px !important;
     }
 }
+/* Make Trailer Card Full Width */
+.movie:has(iframe) {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Make YouTube Trailer Bigger */
+.movie iframe {
+    width: 100% !important;
+    height: 350px !important;
+    display: block;
+    margin: 15px auto;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+/* Mobile Trailer Size */
+@media (max-width: 600px) {
+    .movie iframe {
+        height: 280px !important;
+    }
+}
