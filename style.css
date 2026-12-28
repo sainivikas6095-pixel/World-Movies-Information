@@ -183,3 +183,38 @@ button:disabled { opacity: .65; cursor: wait; }
     height: auto;
     display: block;
 }
+/* EXPAND MOVIE INFORMATION AND TRAILER */
+
+#movies-container,
+#popular-movies-container,
+#latest-movies-container {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px;
+}
+
+/* Expand card when information is open */
+.movie:has(.movie-details:not([hidden])),
+.movie:has(iframe) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+}
+
+/* Large movie information */
+.movie-details {
+    width: 100% !important;
+    box-sizing: border-box;
+    padding: 22px !important;
+    font-size: 19px !important;
+    line-height: 1.8 !important;
+}
+
+/* Large trailer */
+.movie iframe {
+    display: block;
+    width: 100% !important;
+    aspect-ratio: 16 / 9;
+    height: auto !important;
+    margin-top: 18px;
+    border-radius: 12px;
+}
