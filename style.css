@@ -148,43 +148,38 @@ button:disabled { opacity: .65; cursor: wait; }
         padding: 14px;
     }
 }
-/* FULL WIDTH MOVIE CARDS ON MOBILE */
+/* 3 MOVIES IN ONE ROW */
 
-@media screen and (max-width: 600px) {
+#movies-container,
+#popular-movies-container,
+#latest-movies-container {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px;
+    width: 100%;
+}
 
-    #movies-container,
-    #popular-movies-container,
-    #latest-movies-container {
-        display: grid !important;
-        grid-template-columns: 1fr !important;
-        gap: 20px;
-        width: 100%;
-    }
+.movie {
+    width: 100% !important;
+    min-width: 0;
+    box-sizing: border-box;
+}
 
-    .movie {
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box;
-    }
+.movie img {
+    width: 100%;
+    height: auto;
+}
 
-    .movie-details {
-        width: 100% !important;
-        box-sizing: border-box;
-        padding: 20px !important;
-        font-size: 18px !important;
-        line-height: 1.8 !important;
-    }
+.movie-details {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    line-height: 1.7;
+}
 
-    .movie iframe {
-        display: block;
-        width: 100% !important;
-        height: auto !important;
-        aspect-ratio: 16 / 9;
-        border: none;
-        border-radius: 12px;
-    }
-
-    .movie img {
-        max-width: 100%;
-    }
+.movie iframe {
+    width: 100% !important;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    display: block;
 }
