@@ -148,3 +148,43 @@ button:disabled { opacity: .65; cursor: wait; }
         padding: 14px;
     }
 }
+/* FULL WIDTH MOVIE CARDS ON MOBILE */
+
+@media screen and (max-width: 600px) {
+
+    #movies-container,
+    #popular-movies-container,
+    #latest-movies-container {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .movie {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .movie-details {
+        width: 100% !important;
+        box-sizing: border-box;
+        padding: 20px !important;
+        font-size: 18px !important;
+        line-height: 1.8 !important;
+    }
+
+    .movie iframe {
+        display: block;
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9;
+        border: none;
+        border-radius: 12px;
+    }
+
+    .movie img {
+        max-width: 100%;
+    }
+}
