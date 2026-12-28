@@ -214,13 +214,9 @@ async function createMovieCard(movie, container) {
             video.src = trailerData.embedUrl;
             video.title = movie.Title + " Trailer";
             video.allowFullscreen = true;
-            video.loading = "lazy";
-            video.allow =
-                "accelerometer; autoplay
-; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-
+            video.loading = "lazy"
+                video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
             card.appendChild(video);
-
             trailerButton.innerText = "Trailer Playing";
 
         } catch (error) {
