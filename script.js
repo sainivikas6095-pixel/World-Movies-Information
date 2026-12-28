@@ -217,3 +217,85 @@ async function createMovieCard(movie, container) {
             video.loading = "lazy";
             video.allow =
                 "accelerometer; autoplay
+; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+
+            card.appendChild(video);
+
+            trailerButton.innerText = "Trailer Playing";
+
+        } catch (error) {
+            trailerButton.innerText = "Trailer Not Found";
+            console.error(error);
+        }
+
+        trailerButton.disabled = false;
+    };
+
+    card.appendChild(trailerButton);
+    container.appendChild(card);
+}
+
+// Load Movie Gallery
+async function loadMovies(list, containerId) {
+    const container = document.getElementById(containerId);
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    for (const name of list) {
+        try {
+            const movie = await getMovie(name);
+
+            if (movie) {
+                await createMovieCard(movie, container);
+            }
+        } catch (error) {
+            console.error("Movie loading error:", name, error);
+        }
+    }
+}
+
+// Movie Search
+async function searchMovie() {
+    const name = document.getElementById("search").value.trim();
+    const result = document.getElementById("result");
+    const container = document.getElementById("movies-container");
+
+    if (!name) {
+        result.innerText = "Please enter a movie name.";
+        return;
+    }
+
+    result.innerText = "Searching movies...";
+    container.innerHTML = "";
+
+    try {
+        const response = await fetch(
+            API_URL + "/search?query=" + encodeURIComponent(name)
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.Response === "False" || !data.Search) {
+            result.innerText = "Movie not found.";
+            return;
+        }
+
+        result.innerText = "Search Results:";
+
+        for (const movie of data.Search) {
+            await createMovieCard(movie, container);
+        }
+
+    } catch (error) {
+        result.innerText = "API error. Please try again.";
+        console.error(error);
+    }
+}
+
+// Load Popular and Latest Movies
+document.addEventListener("DOMContentLoaded", function() {
+    loadMovies(popularMovies, "popular-movies-container");
+    loadMovies(latestMovies, "latest-movies-container");
+});
