@@ -218,3 +218,75 @@ button:disabled { opacity: .65; cursor: wait; }
     margin-top: 18px;
     border-radius: 12px;
 }
+/* MOVIE AND MUSIC SEARCH DESIGN */
+
+.dual-search-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background: #202020;
+    border: 1px solid #444;
+    border-radius: 12px;
+}
+
+.search-box h2 {
+    color: #ffd400;
+    font-size: 19px;
+    margin: 0 0 14px;
+}
+
+.search-box .search-bar {
+    width: 100%;
+    gap: 5px;
+}
+
+.search-box .search-bar input {
+    width: 100%;
+    padding: 12px 9px;
+    font-size: 14px;
+}
+
+.search-box .search-bar button {
+    padding: 11px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+    .dual-search-container {
+        gap: 8px;
+    }
+
+    .search-box {
+        padding: 8px;
+    }
+
+    .search-box h2 {
+        font-size: 14px;
+    }
+
+    .search-box .search-bar {
+        flex-direction: column;
+    }
+
+    .search-box .search-bar input {
+        font-size: 12px;
+    }
+
+    .search-box .search-bar button {
+        width: 100%;
+    }
+}
