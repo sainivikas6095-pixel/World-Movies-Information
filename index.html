@@ -36,6 +36,51 @@
     </div>
 
     <section class="search-section" id="search-section">
+
+  <h1>Find Your Favorite Movies</h1>
+  <p class="section-subtitle">
+    Search movie details, ratings, cast and trailers
+  </p>
+
+  <div class="dual-search-container">
+
+    <div class="search-box">
+      <h2>🎬 Movie Search</h2>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="search"
+          placeholder="Enter movie name..."
+          onkeydown="if(event.key === 'Enter') searchMovie()"
+        >
+        <button type="button" onclick="searchMovie()">Search</button>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <h2>🎵 Music & BGM</h2>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="music-search"
+          placeholder="Enter movie name..."
+          onkeydown="if(event.key === 'Enter') searchMusic()"
+        >
+        <button type="button" onclick="searchMusic()">Search</button>
+      </div>
+    </div>
+
+  </div>
+
+  <p id="result" role="status"></p>
+
+  <div id="movies-container" class="movie-grid"></div>
+
+  <div id="music-container"></div>
+
+    </section>
       <h1>Find Your Favorite Movies</h1>
       <p class="section-subtitle">Search movie details, ratings, cast and trailers</p>
       <div class="search-bar">
