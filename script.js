@@ -291,6 +291,85 @@ async function searchMovie() {
 }
 
 // Load Popular and Latest Movies
+// MUSIC AND BGM SEARCH
+async function searchMusic() {
+
+    const name = document.getElementById("music-search").value.trim();
+    const container = document.getElementById("music-container");
+
+    if (!name) {
+        container.innerText = "Please enter a movie name.";
+        return;
+    }
+
+    container.innerHTML = "Searching Songs and BGM...";
+
+    try {
+
+        const types = ["song", "bgm"];
+
+        container.innerHTML = "";
+
+        for (const type of types) {
+
+            const response = await fetch(
+                API_URL + "/music?query=" +
+                encodeURIComponent(name) +
+                "&type=" + type
+            );
+
+            const data = await response.json();
+
+            const heading = document.createElement("h2");
+
+            heading.innerText = type === "song"
+                ? "🎵 Movie Songs"
+                : "🎼 Background Music (BGM)";
+
+            container.appendChild(heading);
+
+            if (!response.ok || !data.results || data.results.length === 0) {
+
+                const message = document.createElement("p");
+                message.innerText = "No videos found.";
+                container.appendChild(message);
+                continue;
+            }
+
+            data.results.forEach(item => {
+
+                const box = document.createElement("div");
+                box.className = "music-card";
+
+                const title = document.createElement("h3");
+                title.innerText = item.title;
+
+                const channel = document.createElement("p");
+                channel.innerText = "Channel: " + item.channel;
+
+                const video = document.createElement("iframe");
+                video.src = item.embedUrl;
+                video.title = item.title;
+                video.allowFullscreen = true;
+                video.loading = "lazy";
+                video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+
+                box.appendChild(title);
+                box.appendChild(channel);
+                box.appendChild(video);
+
+                container.appendChild(box);
+
+            });
+        }
+
+    } catch (error) {
+
+        container.innerText = "Music Search Error. Please try again.";
+        console.error(error);
+
+    }
+}
 document.addEventListener("DOMContentLoaded", function() {
     loadMovies(popularMovies, "popular-movies-container");
     loadMovies(latestMovies, "latest-movies-container");
