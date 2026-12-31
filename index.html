@@ -1,24 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P89QKKXG"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="description" content="Discover movie posters, ratings, cast, stories and trailers from around the world.">
+
   <title>World Movies Information</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+  <!-- HEADER -->
+
   <header class="site-header">
+
     <a class="brand" href="#">
       <span class="brand-icon">🎬</span>
-      <span><strong>World Movies <em>Information</em></strong><small>Discover Movies From Around The World</small></span>
+
+      <span>
+        <strong>World Movies <em>Information</em></strong>
+        <small>Discover Movies From Around The World</small>
+      </span>
     </a>
+
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#">⌂ Home</a>
       <a href="#search-section">⌕ Movie Search</a>
@@ -26,94 +41,159 @@
       <a href="#latest-section">🔥 Latest</a>
       <a href="about.html">About Us</a>
     </nav>
+
   </header>
 
+
   <main>
+
+    <!-- ADVERTISEMENT -->
+
     <div class="ad-slot ad-banner" aria-label="Advertisement space">
       <span class="ad-label">ADVERTISEMENT</span>
       <strong>Advertisement Space</strong>
       <small>Ad will appear here after ad network approval</small>
     </div>
+
+
+    <!-- MOVIE AND MUSIC SEARCH -->
 
     <section class="search-section" id="search-section">
 
-  <div class="dual-search-container">
+      <div class="dual-search-container">
 
-    <div class="search-box">
-      <h2>🎬 Movie Search</h2>
+        <!-- MOVIE SEARCH -->
 
-      <div class="search-bar">
-        <input
-          type="text"
-          id="search"
-          placeholder="Enter movie name..."
-          onkeydown="if(event.key === 'Enter') searchMovie()"
-        >
-        <button type="button" onclick="searchMovie()">Search</button>
+        <div class="search-box">
+
+          <h2>🎬 Movie Search</h2>
+
+          <div class="search-bar">
+
+            <input
+              type="text"
+              id="search"
+              placeholder="Enter movie name..."
+              onkeydown="if(event.key === 'Enter') searchMovie()"
+            >
+
+            <button
+              type="button"
+              onclick="searchMovie()">
+              Search
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- MUSIC SEARCH -->
+
+        <div class="search-box">
+
+          <h2>🎵 Music & BGM</h2>
+
+          <div class="search-bar">
+
+            <input
+              type="text"
+              id="music-search"
+              placeholder="Enter movie name..."
+              onkeydown="if(event.key === 'Enter') searchMusic()"
+            >
+
+            <button
+              type="button"
+              onclick="searchMusic()">
+              Search
+            </button>
+
+          </div>
+
+        </div>
+
       </div>
-    </div>
 
-    <div class="search-box">
-      <h2>🎵 Music & BGM</h2>
-
-      <div class="search-bar">
-        <input
-          type="text"
-          id="music-search"
-          placeholder="Enter movie name..."
-          onkeydown="if(event.key === 'Enter') searchMusic()"
-        >
-        <button type="button" onclick="searchMusic()">Search</button>
-      </div>
-    </div>
-
-  </div>
-
-  <p id="result" role="status"></p>
-
-  <div id="movies-container" class="movie-grid"></div>
-
-  <div id="music-container"></div>
-
-    </section>
-      <h1>Find Your Favorite Movies</h1>
-      <p class="section-subtitle">Search movie details, ratings, cast and trailers</p>
-      <div class="search-bar">
-        <input type="text" id="search" placeholder="Enter movie name..." onkeydown="if(event.key === 'Enter') searchMovie()">
-        <button type="button" onclick="searchMovie()">Search</button>
-      </div>
       <p id="result" role="status"></p>
+
       <div id="movies-container" class="movie-grid"></div>
+
+      <div id="music-container"></div>
+
     </section>
+
+
+    <!-- POPULAR MOVIES -->
 
     <section class="content-section" id="popular-section">
-      <div class="section-heading"><h2>★ Popular Movies</h2><span>Fan favorites</span></div>
+
+      <div class="section-heading">
+        <h2>★ Popular Movies</h2>
+        <span>Fan favorites</span>
+      </div>
+
       <div id="popular-movies-container" class="movie-grid"></div>
+
     </section>
 
+
+    <!-- ADVERTISEMENT -->
+
     <div class="ad-slot ad-banner" aria-label="Advertisement space">
+
       <span class="ad-label">ADVERTISEMENT</span>
       <strong>Advertisement Space</strong>
       <small>Ad will appear here after ad network approval</small>
+
     </div>
+
+
+    <!-- LATEST MOVIES -->
 
     <section class="content-section" id="latest-section">
-      <div class="section-heading"><h2>🔥 Latest Movies</h2><span>Explore recent releases</span></div>
+
+      <div class="section-heading">
+        <h2>🔥 Latest Movies</h2>
+        <span>Explore recent releases</span>
+      </div>
+
       <div id="latest-movies-container" class="movie-grid"></div>
+
     </section>
 
+
+    <!-- ADVERTISEMENT -->
+
     <div class="ad-slot ad-banner" aria-label="Advertisement space">
+
       <span class="ad-label">ADVERTISEMENT</span>
       <strong>Advertisement Space</strong>
       <small>Ad will appear here after ad network approval</small>
+
     </div>
+
   </main>
 
+
+  <!-- FOOTER -->
+
   <footer class="site-footer">
+
     <p>© 2026 World Movies Information. All rights reserved.</p>
-    <div><a href="privacy.html">Privacy Policy</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a></div>
+
+    <div>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+
   </footer>
 
+
+  <!-- JAVASCRIPT -->
+
   <script src="script.js"></script>
+
 </body>
 </html>
